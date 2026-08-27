@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>我的第一个页面</title>
+    <style>
+        body { 
+            font-family: Arial, sans-serif; 
+            margin: 40px; 
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            color: white;
+        }
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: rgba(255,255,255,0.1);
+            padding: 30px;
+            border-radius: 15px;
+            backdrop-filter: blur(10px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+        }
+        h1 { color: #fff; text-align: center; }
+        .feature-list { margin: 20px 0; }
+        .feature { 
+            background: rgba(255,255,255,0.2); 
+            padding: 15px; 
+            margin: 10px 0;
+            border-radius: 8px;
+            border-left: 4px solid #4CAF50;
+        }
+        .code { 
+            background: #2d3748; 
+            padding: 15px; 
+            border-radius: 8px;
+            font-family: 'Courier New', monospace;
+            margin: 20px 0;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🎉 欢迎来到我的 Laravel 项目！</h1>
+        
+        <div class="feature-list">
+            <div class="feature">
+                <h3>✅ Laravel 运行正常</h3>
+                <p>基于 Docker + Nginx + PHP 8.1 环境</p>
+            </div>
+            
+            <div class="feature">
+                <h3>📊 即将添加的功能</h3>
+                <ul>
+                    <li>ECharts 数据可视化图表</li>
+                    <li>用户管理系统</li>
+                    <li>RESTful API 接口</li>
+                    <li>数据库操作示例</li>
+                </ul>
+            </div>
+            
+            <div class="feature">
+                <h3>🔧 技术栈</h3>
+                <p>Laravel 10 • Docker • MySQL • ECharts • Bootstrap</p>
+            </div>
+        </div>
+        
+        <div class="code">
+            <h4>🖥️ 访问地址：</h4>
+            <p>当前页面: http://localhost:8080/my-page.html</p>
+            <p>Laravel 主页: http://localhost:8080/</p>
+            <p>PHP 信息: http://localhost:8080/phpinfo.php</p>
+        </div>
+        
+        <div style="text-align: center; margin-top: 30px;">
+            <p>创建时间: 2024年 • 当前服务器时间: <span id="currentTime"></span></p>
+            <button onclick="location.href='/'" style="padding: 10px 20px; background: #4CAF50; color: white; border: none; border-radius: 5px; cursor: pointer;">
+                返回 Laravel 主页
+            </button>
+        </div>
+    </div>
+    
+    <script>
+        // 显示当前时间
+        function updateTime() {
+            const now = new Date();
+            document.getElementById('currentTime').textContent = 
+                now.toLocaleString('zh-CN');
+        }
+        updateTime();
+        setInterval(updateTime, 1000);
+        
+        // 简单的交互效果
+        document.querySelectorAll('.feature').forEach(item => {
+            item.addEventListener('mouseenter', function() {
+                this.style.transform = 'translateY(-5px)';
+                this.style.transition = 'transform 0.3s';
+            });
+            item.addEventListener('mouseleave', function() {
+                this.style.transform = 'translateY(0)';
+            });
+        });
+    </script>
+</body>
+</html>
